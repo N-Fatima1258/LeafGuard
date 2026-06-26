@@ -35,7 +35,7 @@ const AutoField = ({ label, name, value, onChange }) => {
   const fetchSuggestions = useCallback(async (q) => {
     if (!q.trim()) { setSuggestions([]); return; }
     try {
-      const res = await axios.get('http://localhost:3000/api/treatments/suggest', { params: { field: name, q } });
+      const res = await axios.get('/api/treatments/suggest', { params: { field: name, q } });
       if (res.data.success) setSuggestions(res.data.suggestions);
     } catch { /* ignore */ }
   }, [name]);
@@ -93,14 +93,14 @@ const TreatmentManagement = () => {
   const fetchTreatments = useCallback(async (q = '') => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:3000/api/treatments/all', { params: q ? { search: q } : {} });
+      const res = await axios.get('/api/treatments/all', { params: q ? { search: q } : {} });
       if (res.data.success) setTreatments(res.data.treatments);
     } catch (err) { console.error(err); }
     finally { setLoading(false); }
   }, []);
 
   useEffect(() => {
-    axios.get('http://localhost:3000/api/predict/classes')
+    axios.get('/api/predict/classes')
       .then(res => {
         if (res.data.success && Array.isArray(res.data.classes) && res.data.classes.length > 0) {
           setClassNamesList(res.data.classes);
@@ -137,9 +137,9 @@ const TreatmentManagement = () => {
     try {
       const token = localStorage.getItem('token');
       if (editingId) {
-        await axios.put(`http://localhost:3000/api/treatments/${editingId}`, form, { headers: { Authorization: `Bearer ${token}` } });
+        await axios.put(`/api/treatments/${editingId}`, form, { headers: { Authorization: `Bearer ${token}` } });
       } else {
-        await axios.post('http://localhost:3000/api/treatments/add', form, { headers: { Authorization: `Bearer ${token}` } });
+        await axios.post('/api/treatments/add', form, { headers: { Authorization: `Bearer ${token}` } });
       }
       setShowModal(false);
       fetchTreatments(search);
@@ -152,7 +152,7 @@ const TreatmentManagement = () => {
     if (!window.confirm(t('tm_delete_confirm'))) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:3000/api/treatments/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.delete(`/api/treatments/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       fetchTreatments(search);
     } catch (err) { console.error(err); }
   };

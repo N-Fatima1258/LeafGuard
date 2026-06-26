@@ -28,7 +28,7 @@ const PaymentResult = () => {
       try {
         const token = localStorage.getItem('token');
         const res = await axios.get(
-          `http://localhost:3000/api/consultations/consultation/payment/${paymentId}/verify`,
+          `/api/consultations/consultation/payment/${paymentId}/verify`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (!isMounted) return;

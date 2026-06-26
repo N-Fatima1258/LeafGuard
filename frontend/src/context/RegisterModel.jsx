@@ -224,7 +224,7 @@ const RegisterModal = ({ isOpen, onClose, openLogin }) => {
         }),
       };
 
-      const res = await axios.post('http://localhost:3000/api/auth/register', payload, {
+      const res = await axios.post('/api/auth/register', payload, {
         headers: { 'Content-Type': 'application/json' },
         maxContentLength: Infinity,
         maxBodyLength: Infinity,

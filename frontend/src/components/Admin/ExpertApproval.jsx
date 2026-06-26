@@ -229,8 +229,8 @@ const ExpertApproval = () => {
     setLoading(true);
     try {
       const [activeRes, rejectedRes] = await Promise.all([
-        axios.get('http://localhost:3000/api/experts/all'),
-        axios.get('http://localhost:3000/api/experts/rejected'),
+        axios.get('/api/experts/all'),
+        axios.get('/api/experts/rejected'),
       ]);
       return {
         active: activeRes.data.experts || [],
@@ -259,7 +259,7 @@ const ExpertApproval = () => {
   const handleApprove = async (id) => {
     setActionLoading('approve');
     try {
-      await axios.post(`http://localhost:3000/api/experts/${id}/approve`);
+      await axios.post(`/api/experts/${id}/approve`);
       showToast(t('ea_approved_toast'), 'success');
       const data = await fetchExperts();
       setExperts(data.active);
@@ -276,7 +276,7 @@ const ExpertApproval = () => {
   const handleReject = async (id) => {
     setActionLoading('reject');
     try {
-      await axios.post(`http://localhost:3000/api/experts/${id}/reject`);
+      await axios.post(`/api/experts/${id}/reject`);
       showToast(t('ea_rejected_toast'), 'error');
       const data = await fetchExperts();
       setExperts(data.active);

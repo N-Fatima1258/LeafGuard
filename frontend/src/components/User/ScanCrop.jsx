@@ -264,7 +264,7 @@ const ScanCrop = () => {
               confidence: p.confidence,
             }));
             await axios.post(
-              'http://localhost:3000/api/scans/save',
+              '/api/scans/save',
               {
                 prediction:       res.data.prediction,
                 confidence:       res.data.confidence,

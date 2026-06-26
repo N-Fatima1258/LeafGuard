@@ -31,7 +31,7 @@ const BlogSection = () => {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
-        const res = await axios.get('http://localhost:3000/api/blogs/all');
+        const res = await axios.get('/api/blogs/all');
         blogsCache.data = res.data;
         blogsCache.timestamp = Date.now();
         setBlogs(res.data);

@@ -120,8 +120,8 @@ const DashboardAnalysis = () => {
       const expertsFresh = isRefresh || !(dashCache.experts.data && dashCache.experts.timestamp && (fetchExpertsNow - dashCache.experts.timestamp < CACHE_TTL));
       const blogsFresh   = isRefresh || !(dashCache.blogs.data   && dashCache.blogs.timestamp   && (fetchBlogsNow   - dashCache.blogs.timestamp   < CACHE_TTL));
       const requests = [];
-      if (expertsFresh) requests.push(axios.get('http://localhost:3000/api/experts/all'));
-      if (blogsFresh)   requests.push(axios.get('http://localhost:3000/api/blogs/all'));
+      if (expertsFresh) requests.push(axios.get('/api/experts/all'));
+      if (blogsFresh)   requests.push(axios.get('/api/blogs/all'));
       const results = await Promise.all(requests);
       let i = 0;
       if (expertsFresh) {

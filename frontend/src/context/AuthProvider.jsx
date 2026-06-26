@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       try {
-        const res = await axios.get('http://localhost:3000/api/auth/verify', {
+        const res = await axios.get('/api/auth/verify', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (isMounted && res.data.success) {

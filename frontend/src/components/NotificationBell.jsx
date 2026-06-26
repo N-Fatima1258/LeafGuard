@@ -21,7 +21,7 @@ const NotificationBell = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
       axios
-        .get('http://localhost:3000/api/notifications', {
+        .get('/api/notifications', {
           headers: { Authorization: `Bearer ${token}` }
         })
         .then((res) => {
@@ -67,7 +67,7 @@ const NotificationBell = () => {
     const token = localStorage.getItem('token');
     if (!token) return;
     axios
-      .get('http://localhost:3000/api/notifications', {
+      .get('/api/notifications', {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then((res) => {
@@ -93,7 +93,7 @@ const NotificationBell = () => {
 
     const token = localStorage.getItem('token');
     axios
-      .put(`http://localhost:3000/api/notifications/${notif._id}/read`, {}, {
+      .put(`/api/notifications/${notif._id}/read`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(() => {
@@ -108,7 +108,7 @@ const NotificationBell = () => {
   const handleMarkAllRead = () => {
     const token = localStorage.getItem('token');
     axios
-      .put('http://localhost:3000/api/notifications/read-all', {}, {
+      .put('/api/notifications/read-all', {}, {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(() => {

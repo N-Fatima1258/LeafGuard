@@ -28,7 +28,7 @@ const ContactUs = () => {
     }
     setSubmitting(true);
     try {
-      await axios.post('http://localhost:3000/api/feedback', formData);
+      await axios.post('/api/feedback', formData);
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setSubmitted(false), 5000);

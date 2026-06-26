@@ -179,7 +179,7 @@ const AdminFeedback = () => {
     (async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/feedback', {
+        const res = await axios.get('/api/feedback', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (isMounted && res.data.success) setFeedbacks(res.data.feedbacks);
@@ -195,7 +195,7 @@ const AdminFeedback = () => {
   const handleStatusChange = async (id, status) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:3000/api/feedback/${id}/status`, { status }, {
+      await axios.put(`/api/feedback/${id}/status`, { status }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setFeedbacks(prev => prev.map(f => f._id === id ? { ...f, status } : f));
@@ -210,7 +210,7 @@ const AdminFeedback = () => {
     setDeleting(id);
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:3000/api/feedback/${id}`, {
+      await axios.delete(`/api/feedback/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setFeedbacks(prev => prev.filter(f => f._id !== id));

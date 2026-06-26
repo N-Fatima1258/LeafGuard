@@ -70,7 +70,7 @@ const AuthModal = ({ isOpen, onClose, openRegister }) => {
     if (!validate()) return;
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:3000/api/auth/login', {
+      const response = await axios.post('/api/auth/login', {
         emailOrExpertId: formData.emailOrExpertId,
         password: formData.password
       });
@@ -97,7 +97,7 @@ const AuthModal = ({ isOpen, onClose, openRegister }) => {
     if (!formData.emailOrExpertId) return setErrors({ emailOrExpertId: t('emailRequired') });
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:3000/api/auth/verify-email', { email: formData.emailOrExpertId });
+      const res = await axios.post('/api/auth/verify-email', { email: formData.emailOrExpertId });
       if (res.data.success) {
         setErrors({});
         setView('reset');
@@ -114,7 +114,7 @@ const AuthModal = ({ isOpen, onClose, openRegister }) => {
     if (!validate()) return;
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:3000/api/auth/reset-password', {
+      const res = await axios.post('/api/auth/reset-password', {
         email: formData.emailOrExpertId,
         newPassword: formData.password
       });

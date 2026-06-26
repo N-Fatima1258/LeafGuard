@@ -140,7 +140,7 @@ const PaymentModal = ({ consultationId, onClose, availablePlans, t, language }) 
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `http://localhost:3000/api/consultations/consultation/${consultationId}/payment`,
+        `/api/consultations/consultation/${consultationId}/payment`,
         {
           plan: selectedPlan,
           paymentDetails: {
@@ -388,7 +388,7 @@ const ChatInterface = ({ expert, onClose }) => {
     if (!expert?._id) return null;
     const token = localStorage.getItem('token');
     const res = await axios.get(
-      `http://localhost:3000/api/consultations/consultation/${expert._id}`,
+      `/api/consultations/consultation/${expert._id}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
     return res.data;
@@ -411,7 +411,7 @@ const ChatInterface = ({ expert, onClose }) => {
           try {
             const token = localStorage.getItem('token');
             await axios.put(
-              `http://localhost:3000/api/consultations/consultation/${data.consultation._id}/read`,
+              `/api/consultations/consultation/${data.consultation._id}/read`,
               {},
               { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -447,7 +447,7 @@ const ChatInterface = ({ expert, onClose }) => {
           try {
             const token = localStorage.getItem('token');
             await axios.put(
-              `http://localhost:3000/api/consultations/consultation/${data.consultation._id}/read`,
+              `/api/consultations/consultation/${data.consultation._id}/read`,
               {},
               { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -475,7 +475,7 @@ const ChatInterface = ({ expert, onClose }) => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `http://localhost:3000/api/consultations/consultation/${consultation._id}/message`,
+        `/api/consultations/consultation/${consultation._id}/message`,
         { content: msgToSend },
         { headers: { Authorization: `Bearer ${token}` } }
       );

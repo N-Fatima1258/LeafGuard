@@ -56,7 +56,7 @@ const AdminPaymentSetup = () => {
       try {
         const token = localStorage.getItem('token');
         const res = await axios.get(
-          'http://localhost:3000/api/admin/payments',
+          '/api/admin/payments',
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (isMounted && res.data.success) setAdminPayments(res.data.payments);
@@ -119,7 +119,7 @@ const AdminPaymentSetup = () => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        'http://localhost:3000/api/admin/payments/update',
+        '/api/admin/payments/update',
         {
           paymentDetails: {
             accountHolderName: formData.accountHolderName,

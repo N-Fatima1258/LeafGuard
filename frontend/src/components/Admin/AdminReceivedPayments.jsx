@@ -24,7 +24,7 @@ const AdminReceivedPayments = () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/admin/received-payments', {
+      const res = await axios.get('/api/admin/received-payments', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -43,7 +43,7 @@ const AdminReceivedPayments = () => {
     (async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/admin/received-payments', {
+        const res = await axios.get('/api/admin/received-payments', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (isMounted && res.data.success) {

@@ -187,7 +187,7 @@ const saveLocationToServer = async (lat, lon, cityLabel) => {
     const token = localStorage.getItem('token');
     if (!token) return;
     await axios.post(
-      'http://localhost:3000/api/weather/location',
+      '/api/weather/location',
       { lat, lon, city: cityLabel || '' },
       { headers: { Authorization: `Bearer ${token}` } }
     );
@@ -255,7 +255,7 @@ const WeatherAlert = () => {
   const fetchScanHistory = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/scans/history', {
+      const res = await axios.get('/api/scans/history', {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.data.success) return res.data.scans;
@@ -266,7 +266,7 @@ const WeatherAlert = () => {
   const fetchWeatherByCoords = async (lat, lon) => {
     const token = localStorage.getItem('token');
     const res = await axios.get(
-      `http://localhost:3000/api/weather?lat=${lat}&lon=${lon}`,
+      `/api/weather?lat=${lat}&lon=${lon}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
     return res.data;
@@ -276,7 +276,7 @@ const WeatherAlert = () => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.get(
-        `http://localhost:3000/api/weather/geocode?city=${encodeURIComponent(cityName)}`,
+        `/api/weather/geocode?city=${encodeURIComponent(cityName)}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       return res.data;

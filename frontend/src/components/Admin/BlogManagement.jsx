@@ -64,7 +64,7 @@ const BlogManagement = () => {
     }
     setListLoading(true);
     try {
-      const res = await axios.get('http://localhost:3000/api/blogs/all');
+      const res = await axios.get('/api/blogs/all');
       blogsCache.data = res.data;
       blogsCache.timestamp = Date.now();
       setBlogs(res.data);
@@ -121,10 +121,10 @@ const BlogManagement = () => {
       const payload = { ...blogData, image: imagePayload };
       let response;
       if (editingId) {
-        response = await axios.put(`http://localhost:3000/api/blogs/${editingId}`, payload, { timeout: 60000 });
+        response = await axios.put(`/api/blogs/${editingId}`, payload, { timeout: 60000 });
         alert(t('blog_updated_success'));
       } else {
-        response = await axios.post('http://localhost:3000/api/blogs/add', payload, { timeout: 60000 });
+        response = await axios.post('/api/blogs/add', payload, { timeout: 60000 });
         alert(t('blog_published_success'));
       }
       console.log('Blog saved:', response.data);
@@ -161,7 +161,7 @@ const BlogManagement = () => {
   const deleteBlog = async (id) => {
     if (window.confirm(t('blog_delete_confirm'))) {
       try {
-        await axios.delete(`http://localhost:3000/api/blogs/${id}`);
+        await axios.delete(`/api/blogs/${id}`);
         blogsCache.data = null;
         await fetchBlogs(true);
       } catch (err) { console.error('Delete failed:', err); }

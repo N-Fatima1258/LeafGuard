@@ -116,7 +116,7 @@ const ContactExpert = () => {
   const fetchUnread = useCallback(async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/consultations/user/unread', {
+      const res = await axios.get('/api/consultations/user/unread', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) setUnread(res.data.unread || {});
@@ -131,7 +131,7 @@ const ContactExpert = () => {
     (async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/consultations/experts/approved', {
+        const res = await axios.get('/api/consultations/experts/approved', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (isMounted && res.data.success) {

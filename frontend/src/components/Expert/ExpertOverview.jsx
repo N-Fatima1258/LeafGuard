@@ -46,12 +46,12 @@ const ExpertOverview = () => {
       const token = localStorage.getItem('token');
 
       const consultationsRes = await axios.get(
-        'http://localhost:3000/api/consultations/expert/consultations',
+        '/api/consultations/expert/consultations',
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
       const paymentsRes = await axios.get(
-        'http://localhost:3000/api/consultations/expert/payments',
+        '/api/consultations/expert/payments',
         { headers: { Authorization: `Bearer ${token}` } }
       );
 

@@ -29,7 +29,7 @@ const ExpertPaymentSetup = () => {
   const fetchPaymentStatus = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/experts/payment/status', {
+      const res = await axios.get('/api/experts/payment/status', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) setPaymentStatus(res.data.status);
@@ -45,7 +45,7 @@ const ExpertPaymentSetup = () => {
     (async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/experts/payment/status', {
+        const res = await axios.get('/api/experts/payment/status', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (isMounted && res.data.success) setPaymentStatus(res.data.status);
@@ -75,8 +75,8 @@ const ExpertPaymentSetup = () => {
     try {
       const token = localStorage.getItem('token');
       const endpoint = paymentStatus?.paymentConnected
-        ? 'http://localhost:3000/api/experts/payment/update'
-        : 'http://localhost:3000/api/experts/payment/connect';
+        ? '/api/experts/payment/update'
+        : '/api/experts/payment/connect';
       const method = paymentStatus?.paymentConnected ? 'put' : 'post';
       const res = await axios[method](
         endpoint,
@@ -108,7 +108,7 @@ const ExpertPaymentSetup = () => {
     if (!window.confirm(t('eps_disconnect_confirm') || 'Disconnect your bank account?')) return;
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.delete('http://localhost:3000/api/experts/payment/disconnect', {
+      const res = await axios.delete('/api/experts/payment/disconnect', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) { alert(res.data.message); await fetchPaymentStatus(); }

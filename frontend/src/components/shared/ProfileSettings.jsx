@@ -74,7 +74,7 @@ const ProfileSettings = () => {
         })
       };
       const res = await axios.put(
-        'http://localhost:3000/api/auth/update-profile',
+        '/api/auth/update-profile',
         payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );

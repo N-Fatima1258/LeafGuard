@@ -48,7 +48,7 @@ const UserAnalysis = () => {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/scans/history', {
+        const res = await axios.get('/api/scans/history', {
           headers: { Authorization: `Bearer ${token}` },
         });
 

@@ -39,7 +39,7 @@ const TreatmentDetail = () => {
   useEffect(() => {
     const fetchTreatment = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/api/treatments/by-class/${diseaseClass}`);
+        const res = await axios.get(`/api/treatments/by-class/${diseaseClass}`);
         if (res.data.success && res.data.treatment) {
           setTreatment(res.data.treatment);
         } else {

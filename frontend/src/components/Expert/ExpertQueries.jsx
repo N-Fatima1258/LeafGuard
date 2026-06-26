@@ -23,7 +23,7 @@ const ChatModal = ({ consultation: initialConsultation, expertUserId, onClose, t
     const poll = setInterval(async () => {
       try {
         const res = await axios.get(
-          'http://localhost:3000/api/consultations/expert/consultations',
+          '/api/consultations/expert/consultations',
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (res.data.success) {
@@ -38,7 +38,7 @@ const ChatModal = ({ consultation: initialConsultation, expertUserId, onClose, t
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios.put(
-      `http://localhost:3000/api/consultations/consultation/${consultation._id}/read`,
+      `/api/consultations/consultation/${consultation._id}/read`,
       {}, { headers: { Authorization: `Bearer ${token}` } }
     ).catch(() => {});
   }, [consultation._id]);
@@ -53,7 +53,7 @@ const ChatModal = ({ consultation: initialConsultation, expertUserId, onClose, t
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `http://localhost:3000/api/consultations/consultation/${consultation._id}/message`,
+        `/api/consultations/consultation/${consultation._id}/message`,
         { content: msgToSend },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -192,7 +192,7 @@ const ExpertQueries = () => {
       const token = localStorage.getItem('token');
       if (!silent) setLoading(true);
       const res = await axios.get(
-        'http://localhost:3000/api/consultations/expert/consultations',
+        '/api/consultations/expert/consultations',
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (res.data.success) {
@@ -234,7 +234,7 @@ const ExpertQueries = () => {
     setSelectedConsultation(c);
     const token = localStorage.getItem('token');
     axios.put(
-      `http://localhost:3000/api/consultations/consultation/${c._id}/read`,
+      `/api/consultations/consultation/${c._id}/read`,
       {}, { headers: { Authorization: `Bearer ${token}` } }
     ).catch(() => {});
   };

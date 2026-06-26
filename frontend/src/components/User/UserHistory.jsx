@@ -221,7 +221,7 @@ const UserHistory = () => {
   const fetchHistory = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/scans/history', {
+      const res = await axios.get('/api/scans/history', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.success) {
@@ -241,7 +241,7 @@ const UserHistory = () => {
     setDeleting(id);
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:3000/api/scans/${id}`, {
+      await axios.delete(`/api/scans/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setHistory(prev => prev.filter(s => s._id !== id));

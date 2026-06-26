@@ -143,7 +143,7 @@ const ExpertPayments = () => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.get(
-        'http://localhost:3000/api/consultations/expert/payments',
+        '/api/consultations/expert/payments',
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (res.data.success) setPayments(res.data.payments);
@@ -160,7 +160,7 @@ const ExpertPayments = () => {
       try {
         const token = localStorage.getItem('token');
         const res = await axios.get(
-          'http://localhost:3000/api/consultations/expert/payments',
+          '/api/consultations/expert/payments',
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (isMounted && res.data.success) setPayments(res.data.payments);
@@ -177,7 +177,7 @@ const ExpertPayments = () => {
     try {
       const token = localStorage.getItem('token');
       await axios.post(
-        `http://localhost:3000/api/consultations/expert/payment/${paymentId}/verify`,
+        `/api/consultations/expert/payment/${paymentId}/verify`,
         { verified },
         { headers: { Authorization: `Bearer ${token}` } }
       );

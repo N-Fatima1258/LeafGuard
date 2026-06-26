@@ -16,7 +16,7 @@ const BlogDetails = () => {
     window.scrollTo(0, 0);
     const fetchBlog = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/api/blogs/${id}`);
+        const res = await axios.get(`/api/blogs/${id}`);
         setBlog(res.data);
       } catch (err) {
         console.error('Error fetching blog details', err);
