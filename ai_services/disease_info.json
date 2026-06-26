@@ -1,0 +1,18 @@
+{
+    "Pepper__bell___Bacterial_spot": { "display": "Pepper Bell  Bacterial Spot", "severity": "High" },
+    "Pepper__bell___healthy":        { "display": "Pepper Bell  Healthy",        "severity": "None" },
+    "Potato___Early_blight":         { "display": "Potato  Early Blight",        "severity": "Medium" },
+    "Potato___Late_blight":          { "display": "Potato  Late Blight",         "severity": "High" },
+    "Potato___healthy":              { "display": "Potato  Healthy",             "severity": "None" },
+    "Tomato_Bacterial_spot":         { "display": "Tomato  Bacterial Spot",      "severity": "High" },
+    "Tomato_Early_blight":           { "display": "Tomato  Early Blight",        "severity": "Medium" },
+    "Tomato_Late_blight":            { "display": "Tomato  Late Blight",         "severity": "High" },
+    "Tomato_Leaf_Mold":              { "display": "Tomato  Leaf Mold",           "severity": "Medium" },
+    "Tomato_Septoria_leaf_spot":     { "display": "Tomato  Septoria Leaf Spot",  "severity": "Medium" },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": { "display": "Tomato  Spider Mites", "severity": "Medium" },
+    "Tomato__Target_Spot":           { "display": "Tomato  Target Spot",         "severity": "Medium" },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": { "display": "Tomato  Yellow Leaf Curl Virus", "severity": "High" },
+    "Tomato__Tomato_mosaic_virus":   { "display": "Tomato  Mosaic Virus",        "severity": "High" },
+    "Tomato_healthy":                { "display": "Tomato  Healthy",             "severity": "None" },
+    "not_a_leaf":                    { "display": "Not a Leaf",                   "severity": "N/A" }
+  }

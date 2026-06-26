@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html {
+  scroll-behavior: smooth;
+}
+@layer components {
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-700 text-white font-bold
+           rounded-xl px-4 py-2 transition disabled:opacity-50;
+  }
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-xl
+           border border-gray-100 dark:border-slate-800;
+  }
+}
