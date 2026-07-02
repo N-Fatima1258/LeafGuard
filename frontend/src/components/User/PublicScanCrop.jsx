@@ -278,8 +278,8 @@ const PublicScanCrop = ({ onOpenRegister }) => {
     setResult(null);
     try {
       const formData = new FormData();
-      formData.append('file', selectedImage);
-      formData.append('model_name', selectedModel);
+      formData.append('image', selectedImage);
+      formData.append('model', selectedModel);
       const res = await axios.post('/api/predict/detect-disease', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         timeout: 60000,
