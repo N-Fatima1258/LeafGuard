@@ -16,7 +16,7 @@ const scanRoutes = require('./routes/scanRoutes');
 const weatherRoutes = require('./routes/weatherRoutes');
 const treatmentRoutes = require('./routes/treatmentRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
-const { startWeatherAlertCron } = require('./jobs/weatherAlertJob'); // 🌦️ background weather alerts
+const { startWeatherAlertCron } = require('./jobs/weatherAlertjob'); // 🌦️ background weather alerts
 require('./models/RejectedExpert');
 const app = express();
 
