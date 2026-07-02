@@ -248,7 +248,7 @@ const ScanCrop = () => {
       const formData = new FormData();
       formData.append('file', selectedImage);
       formData.append('model_name', selectedModel);
-      const res = await axios.post('/ai/predict', formData, {
+      const res = await axios.post('/api/predict/detect-disease', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         timeout: 60000,
       });
