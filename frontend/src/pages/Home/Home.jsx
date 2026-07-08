@@ -5,7 +5,8 @@ import Working from './HomeComponents/Working';
 import Values from './HomeComponents/Values';
 import CTA from './HomeComponents/CTA';
 import AuthModal from '../../context/AuthModel';
-import RegisterModal from '../../context/RegisterModel'; // ✅ correct import
+import RegisterModal from '../../context/RegisterModel';
+
 
 const Home = () => {
   const [isLoginOpen, setIsLoginOpen] = useState(false);

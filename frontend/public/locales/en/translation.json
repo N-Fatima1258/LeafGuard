@@ -1,6 +1,6 @@
 {
     "About": "About",
-    "aboutContactBtn": "Connect with Our Experts",
+    "aboutContactBtn": "Connect with Us",
     "aboutDetailedText": "LeafGuard is more than just an app; it is a revolution in modern agriculture. By combining advanced artificial intelligence with deep botanical expertise, we provide farmers with tools that help identify plant diseases in real time.",
     "aboutMainHeading": "About Us",
     "aboutSectionTitle": "Your Partner in Plant Health",
@@ -891,6 +891,7 @@
     "tm_field_organicTreatment": "Organic Treatment",
     "tm_loading": "Loading treatments...",
     "tm_modal_add_title": "Add Treatment",
+    "Treatments": "Treatment",
     "tm_modal_edit_title": "Edit Treatment",
     "tm_no_records": "No treatment records found.",
     "tm_save_failed": "Save failed",

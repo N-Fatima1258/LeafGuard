@@ -16,7 +16,7 @@ const formatLabel = (raw) => {
   return `${words[0]}\n${words.slice(1).join(' ')}`;
 };
 
-/* ─── Bar Chart ─────────────────────────────────────────────────────────────── */
+/* ─── Bar Chart ──────────────────────────────────── */
 const BarChart = ({ predictions, isHealthy, isUrdu }) => (
   <div className="space-y-1.5 sm:space-y-3">
     {predictions.map((p, i) => {

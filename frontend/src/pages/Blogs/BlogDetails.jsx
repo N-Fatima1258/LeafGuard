@@ -72,12 +72,7 @@ const BlogDetails = () => {
             </h1>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-8 sm:mb-10 text-gray-400 text-xs sm:text-sm">
-              {blog.author && (
-                <>
-                  <span>{blog.author}</span>
-                  <span>•</span>
-                </>
-              )}
+              
               <span>
                 {new Date(blog.createdAt).toLocaleDateString(
                   isRTL ? 'ur-PK' : 'en-US',

@@ -47,7 +47,7 @@ const AdminSidebar = () => {
   const menuItems = [
     { path: '/admin-dashboard/analysis',        label: t('dash_analysis'),    icon: <FaChartLine size={18} /> },
     { path: '/admin-dashboard/expert-approval', label: t('expert_approval'),  icon: <FaUserCheck size={18} /> },
-    { path: '/admin-dashboard/treatments',      label: 'Treatments',          icon: <FaPrescriptionBottleAlt size={18} /> },
+    { path: '/admin-dashboard/treatments',      label: t('Treatments'),          icon: <FaPrescriptionBottleAlt size={18} /> },
     { path: '/admin-dashboard/add-blogs',       label: t('Blogs'),            icon: <FaRegEdit size={18} /> },
     { path: '/admin-dashboard/payment-setup',   label: t('payment_settings'), icon: <FaWallet size={18} /> },
     { path: '/admin-dashboard/received-payments', label: t('received_payments') || 'Payments Received', icon: <FaMoneyBillWave size={18} /> },

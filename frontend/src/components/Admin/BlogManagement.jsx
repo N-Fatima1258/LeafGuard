@@ -55,6 +55,7 @@ const BlogManagement = () => {
   ];
 
   const fetchBlogs = useCallback(async (forceRefresh = false) => {
+    await Promise.resolve(); // yield first so any setState below never runs synchronously inside an effect
     const now = Date.now();
     const cacheValid = blogsCache.data && blogsCache.timestamp && (now - blogsCache.timestamp < CACHE_TTL);
     if (cacheValid && !forceRefresh) {
@@ -64,7 +65,7 @@ const BlogManagement = () => {
     }
     setListLoading(true);
     try {
-      const res = await axios.get('/api/blogs/all');
+      const res = await axios.get('http://localhost:3000/api/blogs/all');
       blogsCache.data = res.data;
       blogsCache.timestamp = Date.now();
       setBlogs(res.data);
@@ -75,6 +76,7 @@ const BlogManagement = () => {
     }
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- standard async data-fetch on mount; fetchBlogs only sets state after an await/microtask, this rule can't trace through the promise boundary
   useEffect(() => { fetchBlogs(); }, [fetchBlogs]);
 
   const resetForm = () => {
@@ -121,10 +123,10 @@ const BlogManagement = () => {
       const payload = { ...blogData, image: imagePayload };
       let response;
       if (editingId) {
-        response = await axios.put(`/api/blogs/${editingId}`, payload, { timeout: 60000 });
+        response = await axios.put(`http://localhost:3000/api/blogs/${editingId}`, payload, { timeout: 60000 });
         alert(t('blog_updated_success'));
       } else {
-        response = await axios.post('/api/blogs/add', payload, { timeout: 60000 });
+        response = await axios.post('http://localhost:3000/api/blogs/add', payload, { timeout: 60000 });
         alert(t('blog_published_success'));
       }
       console.log('Blog saved:', response.data);
@@ -161,7 +163,7 @@ const BlogManagement = () => {
   const deleteBlog = async (id) => {
     if (window.confirm(t('blog_delete_confirm'))) {
       try {
-        await axios.delete(`/api/blogs/${id}`);
+        await axios.delete(`http://localhost:3000/api/blogs/${id}`);
         blogsCache.data = null;
         await fetchBlogs(true);
       } catch (err) { console.error('Delete failed:', err); }
@@ -213,7 +215,7 @@ const BlogManagement = () => {
                         />
                       </td>
                       <td className="p-4 font-medium max-w-xs">
-                        <span className="line-clamp-2">{blog.title}</span>
+                        <span className="line-clamp-2">{isRTL && blog.title_ur ? blog.title_ur : blog.title}</span>
                       </td>
                       <td className="p-4 text-sm text-gray-400">
                         {new Date(blog.createdAt).toLocaleDateString(isRTL ? 'ur-PK' : 'en-US')}
@@ -247,7 +249,7 @@ const BlogManagement = () => {
                     onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=100'; }}
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium dark:text-white text-sm line-clamp-2">{blog.title}</p>
+                    <p className="font-medium dark:text-white text-sm line-clamp-2">{isRTL && blog.title_ur ? blog.title_ur : blog.title}</p>
                     <p className="text-xs text-gray-400 mt-0.5">
                       {new Date(blog.createdAt).toLocaleDateString(isRTL ? 'ur-PK' : 'en-US')}
                     </p>

@@ -1,8 +1,4 @@
-// src/utils/diseaseNames.js
-// Fixed Urdu names for the model's disease classes (keys = raw class names
-// from classes.json / disease_info.json). Because the set of classes is fixed
-// and known, a static map is more accurate and reliable than calling a
-// translation API on every scan.
+
 
 const URDU_NAMES = {
   'Pepper__bell___Bacterial_spot':                'شملہ مرچ — بیکٹیریل دھبہ',

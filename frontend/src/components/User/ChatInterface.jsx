@@ -47,6 +47,8 @@ const luhnValid = (num) => {
   return sum % 10 === 0;
 };
 
+
+
 const expiryValid = (mmYY) => {
   const m = mmYY.match(/^(\d{2})\/(\d{2})$/);
   if (!m) return false;
@@ -140,7 +142,7 @@ const PaymentModal = ({ consultationId, onClose, availablePlans, t, language }) 
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `/api/consultations/consultation/${consultationId}/payment`,
+        `http://localhost:3000/api/consultations/consultation/${consultationId}/payment`,
         {
           plan: selectedPlan,
           paymentDetails: {
@@ -388,7 +390,7 @@ const ChatInterface = ({ expert, onClose }) => {
     if (!expert?._id) return null;
     const token = localStorage.getItem('token');
     const res = await axios.get(
-      `/api/consultations/consultation/${expert._id}`,
+      `http://localhost:3000/api/consultations/consultation/${expert._id}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
     return res.data;
@@ -411,7 +413,7 @@ const ChatInterface = ({ expert, onClose }) => {
           try {
             const token = localStorage.getItem('token');
             await axios.put(
-              `/api/consultations/consultation/${data.consultation._id}/read`,
+              `http://localhost:3000/api/consultations/consultation/${data.consultation._id}/read`,
               {},
               { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -447,7 +449,7 @@ const ChatInterface = ({ expert, onClose }) => {
           try {
             const token = localStorage.getItem('token');
             await axios.put(
-              `/api/consultations/consultation/${data.consultation._id}/read`,
+              `http://localhost:3000/api/consultations/consultation/${data.consultation._id}/read`,
               {},
               { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -475,7 +477,7 @@ const ChatInterface = ({ expert, onClose }) => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `/api/consultations/consultation/${consultation._id}/message`,
+        `http://localhost:3000/api/consultations/consultation/${consultation._id}/message`,
         { content: msgToSend },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -537,10 +539,10 @@ const ChatInterface = ({ expert, onClose }) => {
 
   return (
     <>
-      <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4">
+      <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4 h-[100dvh]">
         <div
           dir={language === 'ur' ? 'rtl' : 'ltr'}
-          className="bg-white dark:bg-slate-900 w-full h-screen sm:h-[85vh] sm:max-w-3xl sm:rounded-3xl flex flex-col shadow-2xl rounded-lg"
+          className="bg-white dark:bg-slate-900 w-full h-[100dvh] sm:h-[85vh] sm:max-w-3xl sm:rounded-3xl flex flex-col shadow-2xl rounded-lg"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-green-700 to-green-600 p-3 sm:p-5 flex items-center justify-between flex-shrink-0 gap-2 sm:gap-4 rounded-t-lg sm:rounded-t-3xl">
@@ -651,6 +653,7 @@ const ChatInterface = ({ expert, onClose }) => {
                   e.target.style.height = 'auto';
                   e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px';
                 }}
+                onFocus={e => setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300)}
                 onKeyDown={e => {
                   if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();

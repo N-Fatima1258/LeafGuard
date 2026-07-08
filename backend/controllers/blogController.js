@@ -70,7 +70,7 @@ const updateBlog = async (req, res) => {
 const getAllBlogs = async (req, res) => {
   try {
     const blogs = await Blog.find()
-      .select('title title_ur image category createdAt') // ← added title_ur
+      .select('title title_ur image category createdAt') 
       .sort({ createdAt: -1 })
       .lean();
     res.json(blogs);
@@ -81,7 +81,7 @@ const getAllBlogs = async (req, res) => {
 
 const getBlogById = async (req, res) => {
   try {
-    const blog = await Blog.findById(req.params.id).lean(); // returns content_ur too
+    const blog = await Blog.findById(req.params.id).lean(); 
     if (!blog) return res.status(404).json({ error: 'Blog not found' });
     res.json(blog);
   } catch (err) {

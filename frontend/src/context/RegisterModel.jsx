@@ -60,7 +60,6 @@ const RegisterModal = ({ isOpen, onClose, openLogin }) => {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const profileInputRef = useRef(null);
   const [fieldId] = useState(() => Math.random().toString(36).slice(2));
-
   const [profilePicFile, setProfilePicFile] = useState(null);
   const [profilePicPreview, setProfilePicPreview] = useState('');
   const [formData, setFormData] = useState(emptyForm);
@@ -211,9 +210,7 @@ const RegisterModal = ({ isOpen, onClose, openLogin }) => {
       const payload = {
         name: formData.name.trim(),
         email: formData.email.trim(),
-        password: isUserLoggedIn && role === 'expert' ? 'EXISTING_USER_ACCOUNT' : formData.password,
-        role,
-        ...(role === 'expert' && {
+        password: isUserLoggedIn && role === 'expert' ? 'EXISTING_USER_ACCOUNT' : formData.password,role,...(role === 'expert' && {
           cnic: formData.cnic.trim(),
           expertise: formData.expertise.trim(),
           yearsExperience: formData.yearsExperience,

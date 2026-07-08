@@ -37,7 +37,7 @@ const Footer = () => {
           <h4 className="font-bold text-base sm:text-xl mb-4 sm:mb-6 text-black uppercase tracking-wider">{t('support')}</h4>
           <ul className="space-y-3 sm:space-y-4 text-green-100 dark:text-gray-400 text-sm sm:text-base">
             <li>
-              <Link to="/help" className="hover:text-white transition-colors">
+              <Link to="#" className="hover:text-white transition-colors">
                 {t('helpCenter')}
               </Link>
             </li>
@@ -59,12 +59,12 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <Link to="/privacy" className="hover:text-white transition-colors">
+              <Link to="#" className="hover:text-white transition-colors">
                 {t('privacy')}
               </Link>
             </li>
             <li>
-              <Link to="/terms" className="hover:text-white transition-colors">
+              <Link to="#" className="hover:text-white transition-colors">
                 {t('terms')}
               </Link>
             </li>

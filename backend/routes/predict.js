@@ -9,7 +9,7 @@ const path = require("path");
 const upload = multer(); // memory storage
 
 const VALID_MODELS = ["Basic", "Medium", "Advance"];
-// const AI_BASE_URL  = 'http://localhost:8000';
+
 const AI_BASE_URL = process.env.AI_SERVICE_URL || "http://localhost:8000";
 
 // ── POST /api/predict/detect-disease ─────────────────────────────────────────

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import torch
 import torch.nn as nn
 from torchvision import transforms, models
-from PIL import Image
+from PIL import Image 
 import json
 import io
 import os
@@ -146,11 +146,12 @@ def build_cnn(num_classes):
 MODEL_REGISTRY = {
     "Basic":   ("models/cnn_model.pth",    build_cnn),
     "Medium":  ("models/vgg16_model.pth",  lambda n: build_vgg_custom(n, "vgg16")),
-    "Advance": ("models/resnet_model.pth", build_resnet),
-    "Expert":  ("models/vgg19_model.pth",  lambda n: build_vgg_custom(n, "vgg19")),
+    "Advance": ("models/vgg19_model.pth",  lambda n: build_vgg_custom(n, "vgg19")),
+    "Expert":  ("models/resnet_model.pth", build_resnet),
 }
+
 MODEL_ARCH_LABEL = {
-    "Basic": "CNN", "Medium": "VGG16", "Advance": "ResNet", "Expert": "VGG19",
+    "Basic": "CNN", "Medium": "VGG16", "Advance": "VGG19", "Expert": "ResNet",
 }
 loaded_models = {}
 print("Loading models...")
@@ -245,7 +246,7 @@ async def predict(file: UploadFile = File(...), model_name: str = Form("ResNet")
     try:
         img_bytes = await file.read()
         original_pil = Image.open(io.BytesIO(img_bytes)).convert('RGB')
-        img_t = preprocess(original_pil).unsqueeze(0).to(device)
+        img_t = preprocess(original_pil).unsqueeze(0).to(device)//cpu
         img_t.requires_grad_(True)
         model = loaded_models[model_name]
         # ── Forward pass (with grad for Grad-CAM) ──

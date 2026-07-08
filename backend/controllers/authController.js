@@ -5,7 +5,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const { welcomeEmail } = require('../utils/emailTemplates');
-const { createNotification } = require('./notificationController'); // 🔔 added
+const { createNotification } = require('./notificationController'); 
 
 const createTransporter = () => nodemailer.createTransport({
   service: 'gmail',
@@ -100,7 +100,7 @@ const register = async (req, res) => {
       });
       await newExpert.save();
 
-      // 🔔 Notify all admins of the new expert application
+      // Notify all admins of the new expert application
       try {
         await createNotification({
           recipientId: 'all_admins',
@@ -108,7 +108,7 @@ const register = async (req, res) => {
           type: 'expert_apply',
           title: 'New Expert Application',
           message: `${name} applied to become an expert.`,
-          link: '/admin-dashboard/expert-approval', // ✅ fixed path
+          link: '/admin-dashboard/expert-approval', 
           relatedId: newExpert._id
         });
       } catch (notifErr) {
@@ -125,6 +125,8 @@ const register = async (req, res) => {
     res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
+
+
 
 const login = async (req, res) => {
   try {

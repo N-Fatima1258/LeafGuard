@@ -11,7 +11,7 @@ const submitFeedback = async (req, res) => {
     const feedback = new Feedback({ name, email, message });
     await feedback.save();
 
-    // 🔔 Notify the admin
+    //  Notify the admin
     try {
       await createNotification({
         recipientId: 'all_admins',
@@ -19,7 +19,7 @@ const submitFeedback = async (req, res) => {
         type: 'feedback',
         title: 'New Feedback Received',
         message: `${name} sent feedback: "${message.slice(0, 60)}${message.length > 60 ? '...' : ''}"`,
-        link: '/admin-dashboard/feedback', // ✅ fixed path
+        link: '/admin-dashboard/feedback', //  fixed path
         relatedId: feedback._id
       });
     } catch (notifErr) {

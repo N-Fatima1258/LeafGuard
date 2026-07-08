@@ -22,7 +22,7 @@ const UserDashboard = () => {
       <UserSidebar />
 
       <div className={`
-        flex-1 flex flex-col
+        flex-1 flex flex-col min-w-0 max-w-full
         pt-[56px] lg:pt-0
         ${isRTL
           ? 'lg:pr-[220px] xl:pr-[240px]'

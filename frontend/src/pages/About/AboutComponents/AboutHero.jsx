@@ -22,7 +22,7 @@ const AboutHero = () => {
         {/* Hero Card */}
         <div className="relative min-h-[420px] sm:min-h-[500px] rounded-2xl sm:rounded-[2rem] overflow-hidden shadow-2xl flex items-end sm:items-center bg-slate-100 dark:bg-slate-900">
 
-          {/* 1. Clear background image — hidden on mobile, shown sm+ */}
+        
           <div
             className="absolute inset-0 z-0 hidden sm:block"
             style={{

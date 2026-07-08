@@ -13,7 +13,7 @@ import { FaSun, FaMoon, FaGlobe, FaSignOutAlt, FaThLarge, FaUserCog, FaBars, FaT
 const Navbar = () => {
   const { darkMode, setDarkMode, language, setLanguage, t } = useContext(AppContext);
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useNavigate();  //hook
 
   const [isLoginOpen, setIsLoginOpen]       = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
